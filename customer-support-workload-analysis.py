@@ -99,14 +99,16 @@ support_records = [
 
 total_messages = len(support_records)
 uniq_complaint =[]
-open_complaints = []
+organised_data = {}
+ticket_level_status = []
 for complaints in support_records:
     ticket_id = complaints.split("|")[0].lower().strip()
     complaint_status = complaints.split("|")[2].lower().strip()
+    department = complaints.split("|")[1].lower().strip()
     if ticket_id not in uniq_complaint:
         uniq_complaint.append(ticket_id)
-    if complaint_status == "open" and ticket_id not in open_complaints:
-        open_complaints.append([complaint_status, ticket_id])
+    ticket_level_status.append(complaint_status)
+    organised_data[ticket_id] = dict(status=ticket_level_status, dept=department)
 
 total_uniq_complaints = len(uniq_complaint)
-print(open_complaints)
+print(organised_data)
