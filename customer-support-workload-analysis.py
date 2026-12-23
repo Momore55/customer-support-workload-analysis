@@ -107,8 +107,15 @@ for complaints in support_records:
     department = complaints.split("|")[1].lower().strip()
     if ticket_id not in uniq_complaint:
         uniq_complaint.append(ticket_id)
-    ticket_level_status.append(complaint_status)
-    organised_data[ticket_id] = dict(status=ticket_level_status, dept=department)
+    
+    if ticket_id not in organised_data.keys():
+        organised_data[ticket_id] = dict(status=[], dept=[])
+        organised_data[ticket_id]['status'].append(complaint_status)
+        organised_data[ticket_id]['dept'].append(department)
+    elif ticket_id in organised_data.keys():
+        organised_data[ticket_id]['status'].append(complaint_status)
+        organised_data[ticket_id]['dept'].append(department)
+
 
 total_uniq_complaints = len(uniq_complaint)
 print(organised_data)
