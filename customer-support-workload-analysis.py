@@ -101,6 +101,7 @@ total_messages = len(support_records)
 uniq_complaint =[]
 organised_data = {}
 ticket_level_status = []
+open_cpmplaint_department = {}
 for complaints in support_records:
     ticket_id = complaints.split("|")[0].lower().strip()
     complaint_status = complaints.split("|")[2].lower().strip()
@@ -116,6 +117,17 @@ for complaints in support_records:
         organised_data[ticket_id]['status'].append(complaint_status)
         organised_data[ticket_id]['dept'].append(department)
 
+for ticket_id, items in organised_data.items():
+    status = items['status']
+    department = items['dept']
+    additional_msg_per_ticket = len(status) - 1
+    # print(f"{ticket_id}: {additional_msg_per_ticket}")
+    if status[-1] == 'open'and department[-1] not in open_cpmplaint_department:
+        open_cpmplaint_department[department[-1]] = 1
+    elif status[-1] == 'open'and department[-1]in open_cpmplaint_department:
+        open_cpmplaint_department[department[-1]] += 1
 
+
+    
 total_uniq_complaints = len(uniq_complaint)
-print(organised_data)
+print(open_cpmplaint_department)
