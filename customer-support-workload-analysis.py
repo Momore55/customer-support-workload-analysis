@@ -127,7 +127,10 @@ for ticket_id, items in organised_data.items():
     elif status[-1] == 'open'and department[-1]in open_cpmplaint_department:
         open_cpmplaint_department[department[-1]] += 1
 
+highest_dept = max(open_cpmplaint_department, key=open_cpmplaint_department.get)
+highest_workload = open_cpmplaint_department[highest_dept]
+highest_unresolved_workload = highest_dept, highest_workload
 
     
 total_uniq_complaints = len(uniq_complaint)
-print(open_cpmplaint_department)
+print(highest_unresolved_workload)
