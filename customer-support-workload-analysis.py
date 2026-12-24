@@ -133,10 +133,15 @@ for ticket_id, items in organised_data.items():
     elif status[-1] == 'resolved'and department[-1]in resolved_complaint_department:
         resolved_complaint_department[department[-1]] += 1
 
-highest_dept = max(open_complaint_department, key=open_complaint_department.get)
-highest_workload = open_complaint_department[highest_dept]
-highest_unresolved_workload = highest_dept, highest_workload
+highest_dept_open = max(open_complaint_department, key=open_complaint_department.get)
+highest_workload_open = open_complaint_department[highest_dept_open]
+highest_unresolved_workload = highest_dept_open, highest_workload_open
+
+
+percentage_resolution = ((sum(resolved_complaint_department.values())) / (sum (resolved_complaint_department.values()) + sum(open_complaint_department.values())))  * 100
+
+percentage_backlogs = sum(open_complaint_department.values())/ (sum (resolved_complaint_department.values()) + sum(open_complaint_department.values())) *100
 
     
 total_uniq_complaints = len(uniq_complaint)
-print(resolved_complaint_department)
+print(percentage_backlogs)
