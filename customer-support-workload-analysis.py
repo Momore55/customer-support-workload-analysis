@@ -101,7 +101,8 @@ total_messages = len(support_records)
 uniq_complaint =[]
 organised_data = {}
 ticket_level_status = []
-open_cpmplaint_department = {}
+open_complaint_department = {}
+resolved_complaint_department = {}
 for complaints in support_records:
     ticket_id = complaints.split("|")[0].lower().strip()
     complaint_status = complaints.split("|")[2].lower().strip()
@@ -122,15 +123,20 @@ for ticket_id, items in organised_data.items():
     department = items['dept']
     additional_msg_per_ticket = len(status) - 1
     # print(f"{ticket_id}: {additional_msg_per_ticket}")
-    if status[-1] == 'open'and department[-1] not in open_cpmplaint_department:
-        open_cpmplaint_department[department[-1]] = 1
-    elif status[-1] == 'open'and department[-1]in open_cpmplaint_department:
-        open_cpmplaint_department[department[-1]] += 1
+    if status[-1] == 'open'and department[-1] not in open_complaint_department:
+        open_complaint_department[department[-1]] = 1
+    elif status[-1] == 'open'and department[-1]in open_complaint_department:
+        open_complaint_department[department[-1]] += 1
 
-highest_dept = max(open_cpmplaint_department, key=open_cpmplaint_department.get)
-highest_workload = open_cpmplaint_department[highest_dept]
+    if status[-1] == 'resolved'and department[-1] not in resolved_complaint_department:
+        resolved_complaint_department[department[-1]] = 1
+    elif status[-1] == 'resolved'and department[-1]in resolved_complaint_department:
+        resolved_complaint_department[department[-1]] += 1
+
+highest_dept = max(open_complaint_department, key=open_complaint_department.get)
+highest_workload = open_complaint_department[highest_dept]
 highest_unresolved_workload = highest_dept, highest_workload
 
     
 total_uniq_complaints = len(uniq_complaint)
-print(highest_unresolved_workload)
+print(resolved_complaint_department)
